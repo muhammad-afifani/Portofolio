@@ -135,6 +135,7 @@ window.PORTFOLIO = {
    "toolRequestNote": "Opens your email app with a short request",
    "toolSoon": "Screen coming soon",
    "toolWebApp": "Web app",
+   "toolVizNote": "Motion illustration. The real screens hold confidential data, so they are not shown.",
    "certEnlarge": "View certificate",
    "certAlt": "Certificate of competence",
    "levels": [
@@ -1122,14 +1123,7 @@ window.PORTFOLIO = {
      "Gaussian plume dispersion model",
      "ISO 50001 EnMS tools"
     ],
-    "shots": [
-     {
-      "src": "assets/img/tool-air-monitoring.webp",
-      "caption": "Air Monitoring dashboard: monitoring points, S-curve progress and status",
-      "w": 1600,
-      "h": 855
-     }
-    ]
+    "viz": "Illustration: monitoring points across a facility, stack plumes and dispersion, S-curve progress and status"
    },
    {
     "key": "oil",
@@ -1144,14 +1138,7 @@ window.PORTFOLIO = {
      "Grid editor",
      "PDF map export"
     ],
-    "shots": [
-     {
-      "src": "assets/img/tool-geoimpact-oil-spill.webp",
-      "caption": "GeoImpact lab result spread map on the drone basemap",
-      "w": 1501,
-      "h": 1014
-     }
-    ]
+    "viz": "Illustration: sampling grid on a basemap, points filling in by lab result, hotspot spread and wind sector"
    },
    {
     "key": "geo",
@@ -1166,14 +1153,7 @@ window.PORTFOLIO = {
      "Map and calendar to fix locations",
      "HEIC (iPhone) support"
     ],
-    "shots": [
-     {
-      "src": "assets/img/tool-geostamp-studio.webp",
-      "caption": "GeoStamp Studio: map, calendar and watermark preview on the original photo",
-      "w": 1435,
-      "h": 1017
-     }
-    ]
+    "viz": "Illustration: pin a location on the map, then stamp a GPS watermark and EXIF tag onto a batch of photos"
    },
    {
     "key": "lab",
@@ -1187,14 +1167,7 @@ window.PORTFOLIO = {
      "15 chart reading guides",
      "PNG snapshots for slides"
     ],
-    "shots": [
-     {
-      "src": "assets/img/tool-engine-turbine-lab.webp",
-      "caption": "Engine & Turbine Emission Lab landing: 3D gas turbine coloured by gas temperature",
-      "w": 1584,
-      "h": 976
-     }
-    ]
+    "viz": "Illustration: gas turbine with flow coloured by gas temperature, from compressor to combustor to exhaust"
    }
   ],
   "toolGroups": [
@@ -1454,6 +1427,7 @@ window.PORTFOLIO = {
    "toolRequestNote": "Membuka aplikasi email dengan permintaan singkat",
    "toolSoon": "Tampilan segera hadir",
    "toolWebApp": "Aplikasi web",
+   "toolVizNote": "Ilustrasi gerak. Tampilan asli berisi data konfidensial, jadi tidak ditampilkan.",
    "certEnlarge": "Lihat sertifikat",
    "certAlt": "Sertifikat kompetensi",
    "levels": [
@@ -2441,14 +2415,7 @@ window.PORTFOLIO = {
      "Model dispersi Gaussian plume",
      "Tools EnMS ISO 50001"
     ],
-    "shots": [
-     {
-      "src": "assets/img/tool-air-monitoring.webp",
-      "caption": "Dashboard Air Monitoring: titik pantau, progres S-curve, dan status",
-      "w": 1600,
-      "h": 855
-     }
-    ]
+    "viz": "Ilustrasi: titik pantau di fasilitas, kepulan cerobong dan dispersi, progres S-curve dan status"
    },
    {
     "key": "oil",
@@ -2463,14 +2430,7 @@ window.PORTFOLIO = {
      "Editor grid",
      "Ekspor peta PDF"
     ],
-    "shots": [
-     {
-      "src": "assets/img/tool-geoimpact-oil-spill.webp",
-      "caption": "Peta sebaran hasil lab GeoImpact di atas citra drone",
-      "w": 1501,
-      "h": 1014
-     }
-    ]
+    "viz": "Ilustrasi: grid sampling di atas peta, titik terisi sesuai hasil lab, sebaran hotspot dan sektor angin"
    },
    {
     "key": "geo",
@@ -2485,14 +2445,7 @@ window.PORTFOLIO = {
      "Peta dan kalender untuk koreksi lokasi",
      "Dukungan HEIC (iPhone)"
     ],
-    "shots": [
-     {
-      "src": "assets/img/tool-geostamp-studio.webp",
-      "caption": "GeoStamp Studio: peta, kalender, dan preview watermark di foto asli",
-      "w": 1435,
-      "h": 1017
-     }
-    ]
+    "viz": "Ilustrasi: tandai lokasi di peta, lalu bubuhkan watermark GPS dan tag EXIF ke sekumpulan foto"
    },
    {
     "key": "lab",
@@ -2506,14 +2459,7 @@ window.PORTFOLIO = {
      "15 panduan membaca grafik",
      "Snapshot PNG untuk slide"
     ],
-    "shots": [
-     {
-      "src": "assets/img/tool-engine-turbine-lab.webp",
-      "caption": "Landing Engine & Turbine Emission Lab: turbin gas 3D berwarna sesuai suhu gas",
-      "w": 1584,
-      "h": 976
-     }
-    ]
+    "viz": "Ilustrasi: turbin gas dengan aliran berwarna sesuai suhu gas, dari kompresor ke ruang bakar ke exhaust"
    }
   ],
   "toolGroups": [

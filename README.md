@@ -12,6 +12,7 @@ assets/
   js/data.js                   ALL content, English + Indonesian (edit this to update the site)
   js/main.js                   renders the sections, language switch, tabs, project explorer, lightbox
   js/illustrations.js          animated SVG drawings (heat exchanger, pressure vessel + FEM, emission, piping)
+  js/tool-viz.js               motion illustrations for the self-built tools (real screens are confidential)
   css/style.css                design tokens, layout, responsive rules
   fonts/                       Bricolage Grotesque, Instrument Sans, IBM Plex Mono (woff2, self-hosted)
   img/                         photos, logos, case-study figures (webp)
