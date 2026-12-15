@@ -253,10 +253,14 @@
         return '<button type="button" role="tab" class="tool-tab" id="tool-t' + k + '" aria-controls="tool-p' + k + '" aria-selected="' + (k === 0) + '" tabindex="' + (k ? -1 : 0) + '" data-k="' + k + '">' +
           '<span class="tool-n">' + two(k) + '</span><span class="tool-name"><b>' + esc(t.name) + '</b><small>' + esc(t.sub) + '</small></span></button>';
       }).join('') + '</div><div class="tool-panels">' + T.map(function (t, k) {
-        var real = t.shots.filter(function (x) { return !x.soon; });
-        var screen = real.length
+        // Real screens hold confidential data, so tools with a motion illustration show that instead.
+        var shots = t.shots || [];
+        var real = shots.filter(function (x) { return !x.soon; });
+        var screen = window.ToolViz && ToolViz.has(t.key)
+          ? '<div class="device-viz">' + ToolViz.render(t.key, esc(t.viz || t.name)) + '</div><p class="device-note">' + esc(U.toolVizNote) + '</p>'
+          : real.length
           ? '<div class="device-shot">' + photoBtn(real[0].src, real[0].caption, real[0].w, real[0].h) + '</div>'
-          : '<div class="device-soon">' + t.shots.map(function (x) { return '<div class="slot">' + cam + '<span>' + esc(x.caption) + '</span><small>' + esc(U.toolSoon) + '</small></div>'; }).join('') + '</div>';
+          : '<div class="device-soon">' + shots.map(function (x) { return '<div class="slot">' + cam + '<span>' + esc(x.caption) + '</span><small>' + esc(U.toolSoon) + '</small></div>'; }).join('') + '</div>';
         return '<div class="tool-panel' + (k === 0 ? ' in' : '') + '" role="tabpanel" id="tool-p' + k + '" aria-labelledby="tool-t' + k + '"' + (k ? ' hidden' : '') + '>' +
           '<div class="device"><div class="device-bar"><span class="device-name">' + esc(t.name) + '</span><span class="device-chip">' + esc(U.toolWebApp) + '</span></div>' + screen + '</div>' +
           '<div class="tool-info"><div><p class="tool-desc">' + esc(t.desc) + '</p><div class="tool-cta"><button type="button" class="btn btn-ink" data-req="' + esc(mailBody(t)) + '">' + esc(U.toolRequest) + '</button><small>' + esc(U.toolRequestNote) + '</small></div></div>' +

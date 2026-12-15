@@ -613,6 +613,108 @@ details.fold .steps { margin-top: 6px; }
 .device-shot::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%); transform: translateX(-110%); }
 .tool-panel.in .device-shot::after { animation: sweep 1.1s .2s ease-out; }
 @keyframes sweep { to { transform: translateX(110%); } }
+.device-viz { position: relative; overflow: hidden; background: var(--sheet); }
+.device-viz::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%); transform: translateX(-110%); }
+.tool-panel.in .device-viz::after { animation: sweep 1.1s .2s ease-out; }
+.device-note { margin: 0; padding: 9px 16px; color: #A9B0BA; font: 500 11.5px/1.4 var(--font-m); border-top: 1px solid #2C333C; }
+
+/* tool motion illustrations (assets/js/tool-viz.js) */
+.tv { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.tv-t { font-family: var(--font-m); font-weight: 500; letter-spacing: .06em; }
+.tv-flame, .tv-puff, .tv-ring, .tv-meter, .tv-dot, .tv-core, .tv-hot, .tv-pt, .tv-pin, .tv-pin-shadow, .tv-exif, .tv-fire, .tv-emit, .tv-batch, .tv-air-cone { transform-box: fill-box; transform-origin: center; }
+.tv-meter, .tv-batch { transform-origin: left center; }
+.tv-air-cone { transform-origin: left center; animation: tv-breathe 4s ease-in-out infinite alternate; }
+.tv-air-wave { animation: tv-dash24 3s linear infinite; }
+.tv-flame { transform-origin: 50% 100%; animation: tv-flicker .45s ease-in-out infinite alternate; }
+.tv-puff { animation: tv-puff 5s linear infinite; }
+.tv-ring { opacity: 0; animation: tv-ring 6.3s ease-out infinite backwards; }
+.tv-ring-hot { animation: tv-ring2 1.8s ease-out infinite; }
+.tv-check { animation: tv-check 6.3s ease-out infinite backwards; }
+.tv-meter { animation: tv-grow 8s cubic-bezier(.2, .8, .2, 1) infinite backwards; }
+.tv-draw { animation: tv-draw 8s ease-in-out infinite; }
+.tv-area { animation: tv-area 8s ease-in-out infinite; }
+.tv-dot { animation: tv-pop 8s ease-out infinite; }
+.tv-donut { animation: tv-donut 8s ease-out infinite; }
+.tv-donut2 { animation: tv-donut2 8s ease-out infinite; }
+.tv-core { animation: tv-breathe 2s ease-in-out infinite alternate; }
+.tv-ripple { animation: tv-ripple 4s linear infinite; }
+.tv-hot { animation: tv-hot 4.4s ease-in-out infinite alternate; }
+.tv-wind { animation: tv-swing 7s ease-in-out infinite alternate; }
+.tv-flow { animation: tv-dash16 1s linear infinite; }
+.tv-pt-g { animation: tv-pt-g 9s ease-out infinite backwards; }
+.tv-pt-a { animation: tv-pt-a 9s ease-out infinite backwards; }
+.tv-pt-r { animation: tv-pt-r 9s ease-out infinite backwards; }
+.tv-scan { animation: tv-scan 6s linear infinite; }
+.tv-pin { transform-origin: 50% 100%; animation: tv-drop 6s ease-in infinite; }
+.tv-pin-shadow { animation: tv-shadow 6s ease-in infinite; }
+.tv-day { animation: tv-blink 1.4s ease-in-out infinite alternate; }
+.tv-row { animation: tv-row 4.5s ease-out infinite backwards; }
+.tv-photo { animation: tv-photo 6s ease-in-out infinite; }
+.tv-stamp { animation: tv-stamp 6s ease-out infinite; }
+.tv-flash { opacity: 0; animation: tv-flash 6s ease-out infinite; }
+.tv-exif { animation: tv-exif 6s ease-out infinite; }
+.tv-fly { opacity: 0; offset-rotate: 0deg; animation: tv-fly 6s ease-in-out infinite; }
+.tv-batch { animation: tv-batch 12s steps(8, end) infinite; }
+.tv-roll { animation: tv-dash22 .9s linear infinite; }
+.tv-shaft { animation: tv-dash11 .35s linear infinite; }
+.tv-blade { animation: tv-dash7 .3s linear infinite; }
+.tv-blade-t { animation-name: tv-dash8; animation-duration: .26s; }
+.tv-fire { animation: tv-fire .8s ease-in-out infinite alternate; }
+.tv-gas { opacity: 0; fill: #2E5BFF; animation: tv-gas 3.4s linear infinite; }
+.tv-emit { opacity: 0; animation: tv-emit 2.8s ease-out infinite; }
+
+@keyframes tv-breathe { from { opacity: .55; transform: scale(.94, .82); } to { opacity: 1; transform: scale(1.02, 1.08); } }
+@keyframes tv-dash24 { to { stroke-dashoffset: -48; } }
+@keyframes tv-dash22 { to { stroke-dashoffset: -22; } }
+@keyframes tv-dash16 { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
+@keyframes tv-dash11 { to { stroke-dashoffset: -11; } }
+@keyframes tv-dash8 { to { stroke-dashoffset: -8; } }
+@keyframes tv-dash7 { to { stroke-dashoffset: -7; } }
+@keyframes tv-flicker { from { transform: scale(.88, .8) skewX(-4deg); } to { transform: scale(1.06, 1.12) skewX(4deg); } }
+@keyframes tv-puff { 0% { transform: translate(0, 0) scale(.5); opacity: .9; } 100% { transform: translate(46px, -58px) scale(2.6); opacity: 0; } }
+@keyframes tv-ring { 0% { transform: scale(1); opacity: 0; } 2% { opacity: .9; } 16% { transform: scale(2.8); opacity: 0; } 100% { transform: scale(2.8); opacity: 0; } }
+@keyframes tv-ring2 { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes tv-check { 0% { fill: #C9CFD7; } 6%, 100% { fill: #12905C; } }
+@keyframes tv-grow { 0% { transform: scaleX(0); } 35%, 100% { transform: scaleX(1); } }
+@keyframes tv-draw { 0% { stroke-dashoffset: 100; } 45%, 100% { stroke-dashoffset: 0; } }
+@keyframes tv-area { 0%, 25% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes tv-pop { 0%, 42% { transform: scale(0); } 50% { transform: scale(1.5); } 56%, 100% { transform: scale(1); } }
+@keyframes tv-donut { 0% { stroke-dasharray: 0 100; } 40%, 100% { stroke-dasharray: 78 100; } }
+@keyframes tv-donut2 { 0%, 40% { stroke-dasharray: 0 100; } 58%, 100% { stroke-dasharray: 12 100; } }
+@keyframes tv-ripple { to { transform: translateX(40px); } }
+@keyframes tv-hot { from { transform: scale(.82); opacity: .65; } to { transform: scale(1.12); opacity: 1; } }
+@keyframes tv-swing { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes tv-pt-g { 0% { fill: #9AA3AD; transform: scale(1); } 3% { transform: scale(1.5); } 7%, 92% { fill: #12905C; transform: scale(1); } 100% { fill: #9AA3AD; } }
+@keyframes tv-pt-a { 0% { fill: #9AA3AD; transform: scale(1); } 3% { transform: scale(1.5); } 7%, 92% { fill: #E3A008; transform: scale(1); } 100% { fill: #9AA3AD; } }
+@keyframes tv-pt-r { 0% { fill: #9AA3AD; transform: scale(1); } 3% { transform: scale(1.5); } 7%, 92% { fill: #D9432B; transform: scale(1); } 100% { fill: #9AA3AD; } }
+@keyframes tv-scan { from { transform: translateX(0); } to { transform: translateX(800px); } }
+@keyframes tv-drop { 0% { transform: translateY(-70px); opacity: 0; } 6% { opacity: 1; } 14% { transform: translateY(0) scale(1.06, .86); } 18% { transform: translateY(-9px) scale(1); } 22%, 100% { transform: translateY(0); opacity: 1; } }
+@keyframes tv-shadow { 0% { transform: scale(.2); opacity: 0; } 14%, 100% { transform: scale(1); opacity: .25; } }
+@keyframes tv-blink { from { opacity: .35; } to { opacity: 1; } }
+@keyframes tv-row { 0% { opacity: 0; } 4%, 14% { opacity: 1; } 22%, 100% { opacity: 0; } }
+@keyframes tv-photo { 0% { opacity: 0; transform: translateX(24px); } 6%, 92% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; transform: translateX(-30px); } }
+@keyframes tv-stamp { 0%, 46% { opacity: 0; transform: translateY(14px); } 54%, 100% { opacity: 1; transform: translateY(0); } }
+@keyframes tv-flash { 0%, 45% { opacity: 0; } 47% { opacity: .85; } 56%, 100% { opacity: 0; } }
+@keyframes tv-exif { 0%, 56% { opacity: 0; transform: scale(.6); } 61% { opacity: 1; transform: scale(1.12); } 65%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes tv-fly { 0%, 20% { offset-distance: 0%; opacity: 0; } 23% { opacity: 1; } 44% { offset-distance: 100%; opacity: 1; } 47%, 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes tv-batch { from { transform: scaleX(.06); } to { transform: scaleX(1); } }
+@keyframes tv-fire { from { transform: scale(.88); opacity: .75; } to { transform: scale(1.08); opacity: 1; } }
+@keyframes tv-gas {
+  0% { transform: translateX(0); fill: #2E5BFF; opacity: 0; }
+  4% { opacity: .95; }
+  38% { fill: #41D6D4; }
+  46% { fill: #FFF1E0; }
+  52% { fill: #FF5A2F; }
+  62% { fill: #FFA23A; }
+  74% { fill: #E8D23A; }
+  86% { fill: #3FB8C8; opacity: .9; }
+  100% { transform: translateX(356px); fill: #7F8CA3; opacity: 0; }
+}
+@keyframes tv-emit { 0% { transform: translate(0, 0) scale(.5); opacity: 0; } 10% { opacity: .9; } 100% { transform: translate(34px, -28px) scale(2.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tv * { animation: none !important; }
+  .tv-gas, .tv-puff, .tv-emit, .tv-fly, .tv-scan, .tv-flash { display: none; }
+}
 .device-soon { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; background: #20252C; aspect-ratio: 16 / 9; }
 .device-soon .slot { aspect-ratio: auto; border-color: #4A515C; color: #C9CFD7; background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(255, 255, 255, .03) 10px 20px); display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 8px; }
 .device-soon .slot span { font: 600 13px/1.3 var(--font-b); color: #F1F3F6; }
